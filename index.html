@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academias ao Ar Livre do Recife</title>
+  <meta name="description" content="Onde se exercitar de graça no Recife: polos, horários e equipamentos.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="marca" href="#inicio"><img src="logo.png" alt="Logo do site" width="48" height="48"><span>Treina ao Ar Livre <small>Recife</small></span></a>
+    <button id="btnMenu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    <nav id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#academias">Onde treinar</a>
+      <a href="#horarios">Horários</a>
+      <a href="#equipamentos">Equipamentos</a>
+      <a href="#cadastro">Como participar</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="destaque">
+      <h1>Encontre onde se exercitar de graça no Recife</h1>
+      <p>Academia Recife e Academia da Cidade: endereços, horários e equipamentos em um só lugar.</p>
+      <div class="status" id="statusAgora" aria-live="polite"></div>
+      <a class="botao" href="#academias">Buscar academia</a>
+      <div class="numeros">
+        <div><strong id="totalAR">–</strong>polos da Academia Recife</div>
+        <div><strong id="totalAC">–</strong>polos da Academia da Cidade listados</div>
+        <div><strong>R$ 0</strong>para treinar</div>
+      </div>
+    </section>
+
+    <section id="academias">
+      <h2>Onde treinar</h2>
+      <div class="filtros">
+        <label>Buscar por nome, bairro ou rua
+          <input type="search" id="busca" placeholder="Ex.: Várzea, Jaqueira, Ibura">
+        </label>
+        <label>Programa
+          <select id="programa">
+            <option value="">Todos</option>
+            <option value="AR">Academia Recife (musculação)</option>
+            <option value="AC">Academia da Cidade (aulas e orientação)</option>
+          </select>
+        </label>
+      </div>
+      <p id="contador" aria-live="polite"></p>
+      <div id="listaAcademias" class="grade"></div>
+    </section>
+
+    <section id="horarios">
+      <h2>Horários de uso</h2>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Programa</th><th>Segunda a sexta</th><th>Sábado</th><th>Domingo</th></tr></thead>
+          <tbody>
+            <tr><th>Academia Recife</th><td>5h30–9h30 e 17h–21h</td><td>6h–10h</td><td>Fechada</td></tr>
+            <tr><th>Academia da Cidade</th><td>5h30–11h30 e 14h–20h<br><small>Aulas com professores: 5h30–8h30 e 17h–20h</small></td><td colspan="2">Sem horário regular divulgado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aviso">Horários gerais dos programas. Feriados, chuva ou avisos do polo podem alterar o funcionamento.</p>
+    </section>
+
+    <section id="equipamentos">
+      <h2>Equipamentos da Academia Recife</h2>
+      <p class="aviso">Relação padrão por academia no edital da Prefeitura nº 010/2019 (Anexo I-D). A página atual do programa cita 19 equipamentos, então o que há em cada polo pode variar. As descrições de uso são orientações gerais.</p>
+      <label>Filtrar por grupo
+        <select id="grupo"><option value="">Todos</option></select>
+      </label>
+      <div id="listaEquipamentos" class="grade"></div>
+      <h3>Academia da Cidade</h3>
+      <p>O foco são atividades coletivas (ginástica, dança, jogos, esportes, caminhada e corrida) com orientação profissional. A estrutura varia de polo para polo.</p>
+    </section>
+
+    <section id="cadastro">
+      <h2>Como participar</h2>
+      <div class="grade">
+        <article class="cartao">
+          <h3>Academia Recife</h3>
+          <ol>
+            <li>Precisa morar no Recife.</li>
+            <li>Acesse o Conecta Recife (site ou aplicativo).</li>
+            <li>Informe nome, nascimento, telefone e contato de emergência.</li>
+            <li>Escolha o polo, a modalidade e o horário.</li>
+          </ol>
+          <p><small>O regulamento de 2019 também previa documento com foto, questionário PAR-Q, atestado médico e idade mínima de 15 anos (menores de 18 com responsável). Confirme no polo.</small></p>
+          <a class="botao" href="https://conecta.recife.pe.gov.br/servico/858" target="_blank" rel="noopener">Agendar</a>
+        </article>
+        <article class="cartao">
+          <h3>Academia da Cidade</h3>
+          <ol>
+            <li>Vá ao polo mais próximo de casa.</li>
+            <li>Fale com o profissional de educação física.</li>
+            <li>Leve CPF, Cartão SUS e comprovante de residência.</li>
+            <li>Faça a avaliação física e participe das atividades.</li>
+          </ol>
+          <a class="botao" href="https://conecta.recife.pe.gov.br/servico/289" target="_blank" rel="noopener">Ver serviço oficial</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="perguntas">
+      <h2>Perguntas</h2>
+      <div id="faq"></div>
+      <h3>Não achou a resposta? Pergunte</h3>
+      <form id="formPergunta">
+        <label>Seu nome (ou apelido)<input id="nome" required maxlength="40"></label>
+        <label>Sua pergunta<textarea id="texto" required maxlength="300" rows="3"></textarea></label>
+        <p class="aviso">Não escreva telefone, CPF ou dados de saúde: as perguntas podem ficar visíveis.</p>
+        <button class="botao" type="submit">Enviar</button>
+        <p id="retorno" role="status"></p>
+      </form>
+      <h3>Perguntas enviadas</h3>
+      <p id="modo" class="aviso"></p>
+      <ul id="listaPerguntas"></ul>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre e fontes</h2>
+      <p>Projeto acadêmico de Programação Web e Mobile (UNICAP, 2026.2). Não é um site oficial da Prefeitura do Recife. Dados consultados em 29/11/2026.</p>
+      <ul>
+        <li><a href="https://conecta.recife.pe.gov.br/servico/858">Conecta Recife: Academia Recife</a></li>
+        <li><a href="https://conecta.recife.pe.gov.br/servico/289">Conecta Recife: Academia da Cidade</a></li>
+        <li><a href="https://dados.recife.pe.gov.br/es/dataset/academias-da-cidade">Dados Abertos do Recife: Academia da Cidade</a></li>
+        <li><a href="https://www2.recife.pe.gov.br/sites/default/files/edital_gestao_academias_-_selecao_os_2019_-_18.12.2019.pdf">Edital nº 010/2019 (equipamentos)</a></li>
+        <li><a href="https://www2.recife.pe.gov.br/noticias/11/03/2024/prefeitura-do-recife-entrega-nova-academia-da-cidade-em-afogados">Notícia: Academia da Cidade na Praça do Mangue</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Treina ao Ar Livre Recife · Projeto estudantil · 2026.2</footer>
+  <script src="script.js"></script>
+</body>
+</html>
